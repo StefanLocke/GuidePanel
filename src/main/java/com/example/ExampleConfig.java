@@ -16,4 +16,22 @@ public interface ExampleConfig extends Config
 	{
 		return "Hello";
 	}
+
+	@ConfigItem(
+			keyName = "guideData",
+			name = "",
+			description = "",
+			hidden = true
+	)
+	default String notesData()
+	{
+		return "";
+	}
+
+	@ConfigItem(
+			keyName = "guideData",
+			name = "",
+			description = ""
+	)
+	void notesData(String str);
 }

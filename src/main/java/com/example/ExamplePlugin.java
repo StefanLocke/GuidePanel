@@ -11,6 +11,11 @@ import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
+import net.runelite.client.ui.ClientToolbar;
+import net.runelite.client.ui.NavigationButton;
+import net.runelite.client.util.ImageUtil;
+
+import java.awt.image.BufferedImage;
 
 @Slf4j
 @PluginDescriptor(
@@ -18,22 +23,44 @@ import net.runelite.client.plugins.PluginDescriptor;
 )
 public class ExamplePlugin extends Plugin
 {
+
+	@Inject
+	private ClientToolbar clientToolbar;
+
 	@Inject
 	private Client client;
 
 	@Inject
 	private ExampleConfig config;
 
+	private GuidePanel panel;
+	private NavigationButton navButton;
+
+
 	@Override
 	protected void startUp() throws Exception
 	{
 		log.debug("Example started!");
+		panel = injector.getInstance(GuidePanel.class);
+		panel.init(config);
+
+		final BufferedImage icon = ImageUtil.loadImageResource(getClass(), "1705243.png");
+
+		navButton = NavigationButton.builder()
+				.tooltip("GuideHelper")
+				.icon(icon)
+				.priority(7)
+				.panel(panel)
+				.build();
+
+		clientToolbar.addNavigation(navButton);
 	}
 
 	@Override
 	protected void shutDown() throws Exception
 	{
 		log.debug("Example stopped!");
+		clientToolbar.removeNavigation(navButton);
 	}
 
 	@Subscribe
